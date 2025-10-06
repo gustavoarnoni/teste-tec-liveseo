@@ -1,0 +1,94 @@
+### 6. Organização de Projeto
+Imagine que você vai iniciar um projeto fullstack do zero.
+• Quais pastas e arquivos você criaria para organizar o frontend (Vue.js)?
+• Quais pastas e arquivos você criaria para organizar o backend (NestJS)?
+
+Descreva como faria essa organização e o motivo.
+
+==========================================================================
+
+Para o frontend, como tive pouco contato com Vue, talvez esta não seja a mais adequeda, mas por hora é similar com o que eu uso com React e eu achei que seria legal ao Vue.
+
+frontend/
+├── public/
+│   ├── index.html
+│   └── favicon.ico
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── views/
+│   ├── router/
+│   ├── services/
+│   ├── utils/
+│   ├── App.vue
+│   └── main.js
+
+- components/: componentes reutilizáveis (botões, cards, etc).
+  Motivo: facilita reutilização e manutenção de elementos visuais repetitivos.
+
+- views/: páginas completas da aplicação.
+  Motivo: centraliza todas as páginas, facilitando a organização e manutenção dessas páginas posteriormente.
+
+- router/: configuração e gerenciamento das rotas.
+  Motivo: centraliza e facilita o gerenciamento de rotas da aplicação.
+
+- services/: funções que fazem a comunicação para o backend via HTTP.
+  Motivo: isola a lógica de comunicação com API, facilitando testes e manutenção.
+
+- utils/: funções auxiliares e utilitárias.
+  Motivo: centraliza código reutilizável que não é específico de um componente.
+
+- assets/: arquivos estáticos (imagens, fontes, etc).
+  Motivo: organização de arquivos estáticos separados do código.
+
+==========================================================================
+
+Para o backend, utilizaria a arquitetura modular padrão do NestJS.
+
+backend/
+├── src/
+│   ├── users/
+│   │   ├── dto/
+│   │   ├── entities/
+│   │   │   └── user.entity.ts
+│   │   ├── users.controller.ts
+│   │   ├── users.service.ts
+│   │   └── users.module.ts
+│   ├── auth/
+│   │   ├── auth.controller.ts
+│   │   ├── auth.service.ts
+│   │   ├── auth.module.ts
+│   │   └── jwt.strategy.ts
+│   ├── common/
+│   │   └── guards/
+│   ├── config/
+│   │   └── database.config.ts
+│   ├── app.module.ts
+│   └── main.ts
+└── resto dos arquivos
+
+DESCRIÇÃO E MOTIVOS:
+
+- Organização modular por funcionalidade (users/, auth/, etc):
+  Motivo: cada módulo é independente e contém tudo relacionado àquela feature, facilitando escalabilidade e manutenção.
+
+- controller.ts: define as rotas/endpoints da API.
+  Motivo: separação de responsabilidades (SRP), sendo assim, os controllers apenas recebem as requisições.
+
+- service.ts: contém a lógica de negócio.
+  Motivo: isola regras de negócio dos controllers, facilitando testes.
+
+- module.ts: organiza e conecta controllers e services.
+  Motivo: modularização permite reutilizar e importar funcionalidades.
+
+- dto/: Data Transfer Objects - define estrutura dos dados de entrada/saída.
+  Motivo: validação e tipagem de dados recebidos nas requisições.
+
+- entities/: classes que representam as tabelas do banco de dados.
+  Motivo: facilita o uso com o banco de dados por meio do mapeamento objeto-relacional (ORM).
+
+- common/: código compartilhado entre módulos (guards, etc).
+  Motivo: evita duplicação de código e centraliza funcionalidades reutilizáveis.
+
+- config/: configurações da aplicação (banco de dados, JWT, etc).
+  Motivo: centraliza configurações e variáveis de ambiente.

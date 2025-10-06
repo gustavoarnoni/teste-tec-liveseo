@@ -1,0 +1,34 @@
+### 7. Cenário de Problema
+Você está desenvolvendo uma aplicação e percebe que a tela de login está demorando muito para
+carregar.
+• Quais seriam as primeiras verificações que você faria para identificar o problema?
+• Cite duas possíveis soluções para melhorar a performance.
+
+==========================================================================
+
+Essa aqui eu achei bem legal, me fez pensar bastante e em alguns caminhos/possibilidades.
+
+Primeiras verificações:
+
+1. Analisar o DevTools:
+   - Primeiro na aba Network, para ver se há requisições demorando muito (principalmente a API de login), verificar o tamanho dos arquivos sendo carregados e se existe algum erro.
+   - Depois na aba Performance, para identificar scripts que estão bloqueando o carregamento ou componentes pesados demorando para renderizar.
+
+2. Verificar o backend:
+   - Checar os logs do servidor para ver o tempo de resposta do endpoint de login.
+   - Analisar se há queries lentas no banco de dados.
+
+3. Revisar o código:
+   - Verificar se há bibliotecas pesadas sendo importadas desnecessariamente.
+   - Checar se existem validações complexas rodando antes da tela carregar.
+
+Soluções:
+
+1. Otimizar o frontend:
+   - Implementar code splitting e lazy loading para carregar apenas o necessário.
+   - Remover bibliotecas não utilizadas ou importar apenas funções específicas.
+   - Otimizar imagens.
+
+2. Otimizar o backend:
+   - Criar índices no banco para acelerar buscas.
+   - Usar cache para evitar consultas repetidas no banco.
