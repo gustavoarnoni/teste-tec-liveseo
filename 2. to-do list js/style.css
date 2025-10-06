@@ -1,0 +1,80 @@
+.to-do-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 500px;
+    margin: auto;   
+}
+
+.to-do-list h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.to-do-list input {
+    width: 300px;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid #ccc;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.to-do-list button {
+    background-color: orange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.to-do-list button:hover {
+    background-color: #ff8c00;
+}
+
+.to-do-list ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.to-do-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f9f9f9;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid orange;
+}
+
+li.concluida {
+    border-left-color: #999;
+}
+
+li.concluida span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.to-do-list li span {
+    flex: 1;
+    font-size: 16px;
+}

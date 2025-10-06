@@ -1,0 +1,19 @@
+1. user.interface.ts
+   - Define a estrutura de um usuário (id, name, email)
+   - Exportada para ser reutilizada nos outros arquivos
+
+2. users.service.ts
+   - Responsável pela lógica de negócio
+   - Contém o array de usuários (simula um banco de dados)
+   - Método findAll() retorna todos os usuários
+   - Decorado com @Injectable() para permitir injeção de dependência
+
+3. users.controller.ts
+   - Responsável por receber requisições HTTP
+   - Define a rota GET /users usando o decorator @Get()
+   - Injeta o UsersService via constructor (Dependency Injection)
+   - Delega a lógica para o service (separação de responsabilidades)
+
+4. users.module.ts
+   - Agrupa controller e service em um módulo
+   - Registrado no AppModule para ser reconhecido pela aplicação
